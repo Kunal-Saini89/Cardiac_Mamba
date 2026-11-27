@@ -1,0 +1,34 @@
+seed: 42
+
+paths:
+  data_root: "data/EchoNet-Dynamic"
+  checkpoint_dir: "checkpoints"
+  results_dir: "results"
+  figures_dir: "results/figures"
+
+data:
+  image_size: 112
+  clip_length: 64           # Default T=64 (covers full cardiac cycle per Section 1.6)
+  clip_lengths_eval: [8, 16, 32, 64, 128]
+  num_workers: 4            # Set to 0 if Windows throws a DataLoader multiprocessing error
+  limit_train: 0            # 0 = full official split (7,465 train / ~1,280 val / ~1,280 test)
+  limit_val: 0
+  limit_test: 0
+
+model:
+  feature_dim: 128          # Shared spatial & temporal dimension D
+  lstm_hidden: 64           # Bi-LSTM hidden size per direction (64 * 2 = 128)
+  lstm_layers: 2
+  mamba_d_state: 16         # Selective SSM state dimension
+  mamba_d_conv: 4
+  mamba_expand: 2
+  num_phase_anchors: 8      # Learnable cardiac phase prototypes (systole/diastole)
+  dropout: 0.1
+
+training:
+  batch_size: 32
+  epochs: 15
+  lr: 0.001
+  weight_decay: 0.01
+  probe_epochs: 10
+  probe_lr: 0.005

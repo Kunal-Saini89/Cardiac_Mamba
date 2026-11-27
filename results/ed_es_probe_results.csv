@@ -1,0 +1,3 @@
+model,n_train_probe,n_test_probe,ed_mean_frame_error,es_mean_frame_error,mean_ed_es_frame_error
+bilstm,40,20,5.800000190734863,6.849999904632568,6.325000047683716
+mamba,40,20,7.599999904632568,10.0,8.799999952316284
